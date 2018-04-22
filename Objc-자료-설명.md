@@ -10,25 +10,28 @@ Foundation이라는 Framework 안에 Collections 존재하고  Collections은 �
 ### 2. 예시  
 **NSDictionary**
 ```objc
-[ dictionary 사용 ]
-  
 NSDictionary *homeAddressDict = @{ @"street" : @"2 Elm St.", @"city" : @"Reston" };
 NSDictionary *addressesDict = @{ @"home" : homeAddressDict };
-    NSDictionary *contactDict = @{ @"name" : @"Jim Ray", @"addresses" : addressesDict };
+NSDictionary *contactDict = @{ @"name" : @"Jim Ray", @"addresses" : addressesDict };
 
-    NSLog(@"test 1 : %@", addressesDict[@"home"][@"city"]);
-    NSLog(@"homeAddressDict: %@",homeAddressDict);
-    NSLog(@"addressesDict: %@",addressesDict);
-    NSLog(@"contactDict: %@",contactDict);
-
+NSLog(@"addressesDict : %@", addressesDict[@"home"][@"city"]);
+NSLog(@"homeAddressDict: %@",homeAddressDict);
+NSLog(@"addressesDict: %@",addressesDict);
+NSLog(@"contactDict: %@",contactDict);
+```
 실행결과
-test 1 : Reston
+```objc
 
- homeAddressDict: {
+//1.
+addressesDict : Reston
+
+//2.
+homeAddressDict: {
     city = Reston;
     street = "2 Elm St.";
 }
 
+//3.
 addressesDict: {
     home =     {
         city = Reston;
@@ -36,6 +39,7 @@ addressesDict: {
     };
 }
 
+//4.
 contactDict: {
     addresses =     {
         home =         {
@@ -45,16 +49,6 @@ contactDict: {
     };
     name = "Jim Ray";
 }
-
-//test
-selectedImageInfo:{
-	asset array key = [1,2,];;;
-	fileUrlPath = [1,2,..];;
-
-}
-
-
-
 ```
 
 
